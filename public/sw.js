@@ -11,3 +11,14 @@ return networkResponse; // Visszadjuk
 }
 }
 self.addEventListener("fetch", e => e.respondWith(impl(e))); // Eseményre feliratkozás
+self.addEventListener('push', e => {
+  console.log('Push event received:', e);
+
+  const data = e.data?.text() || 'Üres üzenet';
+  
+  const promise = self.registration.showNotification('Chat Notification', {
+    body: data,
+  });
+
+  e.waitUntil(promise);
+});
